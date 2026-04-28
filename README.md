@@ -33,11 +33,13 @@ Sovellus käyttää erikseen rakennettua Spring Boot REST API:a:
 - Endpointit: `/api/auth`, `/api/users`, `/api/workouts`, `/api/exercises`, `/api/exercisesets`
 
 ## Projektin rakenne
-
+```
 src/
 ├── components/        # Näyttökomponentit (Login, WorkoutList, AddExercise, ...)
 ├── navigation/        # AppNavigator (tab + stack -reititys)
 └── services/          # api.js, authService.js, workoutService.js
+
+```
 
 ## Asennus ja käynnistys
 
