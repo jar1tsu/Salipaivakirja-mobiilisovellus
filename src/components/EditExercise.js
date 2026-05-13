@@ -1,3 +1,4 @@
+// Harjoituksen nimen muokkausnäyttö.
 import React, { useState } from 'react';
 import { View, Text, TextInput, TouchableOpacity, StyleSheet, Alert } from 'react-native';
 import { updateExercise } from '../services/workoutService';
@@ -6,6 +7,7 @@ export default function EditExercise({ route, navigation }) {
   const { exerciseId, currentName } = route.params;
   const [name, setName] = useState(currentName || '');
 
+  // Tallentaa uuden nimen backendiin.
   const handleSave = async () => {
     if (!name.trim()) {
       Alert.alert('Virhe', 'Nimi ei saa olla tyhjä');

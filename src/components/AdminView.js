@@ -1,3 +1,4 @@
+// Adminin käyttäjälista: kaikki käyttäjät klikattavina, joista pääsee tämän treeneihin.
 import React, { useState, useEffect } from 'react';
 import { View, Text, FlatList, TouchableOpacity, StyleSheet, Alert } from 'react-native';
 import { getUsers } from '../services/workoutService';
@@ -5,6 +6,7 @@ import { getUsers } from '../services/workoutService';
 export default function AdminView({ navigation }) {
   const [users, setUsers] = useState([]);
 
+  // Hakee kaikki käyttäjät backendistä.
   const fetchUsers = async () => {
     try {
       const data = await getUsers();
@@ -14,6 +16,7 @@ export default function AdminView({ navigation }) {
     }
   };
 
+  // Päivittää käyttäjälistan aina kun näkymä tulee näkyviin.
   useEffect(() => {
     const unsubscribe = navigation.addListener('focus', fetchUsers);
     return unsubscribe;

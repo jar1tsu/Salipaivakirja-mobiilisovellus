@@ -1,9 +1,11 @@
+// Valmentajan hakukenttä: antamalla käyttäjän ID pääsee näkemään tämän treenit.
 import React, { useState } from 'react';
 import { View, Text, TextInput, TouchableOpacity, StyleSheet, Alert } from 'react-native';
 
 export default function CoachView({ navigation }) {
   const [userId, setUserId] = useState('');
 
+  // Tarkistaa että ID on annettu ja navigoi treeninäkymään.
   const handleSearch = () => {
     if (!userId.trim()) {
       Alert.alert('Virhe', 'Anna käyttäjän ID');

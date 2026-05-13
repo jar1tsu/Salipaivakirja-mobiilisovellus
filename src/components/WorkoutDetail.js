@@ -1,3 +1,4 @@
+// Yksittäisen treenin näkymä, joka näyttää tiedot, harjoitukset ja sarjat. Sarjoja voi merkitä tehdyiksi, muokata ja poistaa.
 import React, { useState, useCallback } from 'react';
 import { View, Text, FlatList, TouchableOpacity, StyleSheet, Alert } from 'react-native';
 import { useFocusEffect } from '@react-navigation/native';
@@ -8,25 +9,26 @@ export default function WorkoutDetail({ route, navigation }) {
   const [workout, setWorkout] = useState(null);
   const [exercises, setExercises] = useState([]);
 
+  // Hakee treenin tiedot ja sen harjoitukset.
   const fetchData = async () => {
     try {
       const workoutData = await getWorkoutById(workoutId);
       setWorkout(workoutData);
       const exerciseData = await getExercisesByWorkout(workoutId);
-      console.log('Haetut harjoitukset:', JSON.stringify(exerciseData));
       setExercises(exerciseData);
     } catch (error) {
-      console.log('fetchData virhe:', error);
       Alert.alert('Virhe', 'Tietojen haku epäonnistui');
     }
   };
 
+  // Päivittää tiedot kun näkymä saa fokuksen (esim. takaisin sarjan muokkauksesta).
   useFocusEffect(
     useCallback(() => {
       fetchData();
     }, [workoutId])
   );
 
+  // Siirtää sarjan tehty-tilan (true <-> false).
   const handleCompleteSet = async (setId) => {
     try {
       await completeSet(setId);
@@ -36,6 +38,7 @@ export default function WorkoutDetail({ route, navigation }) {
     }
   };
 
+  // Vahvistaa ja poistaa yksittäisen sarjan.
   const handleDeleteSet = (setId) => {
     Alert.alert('Poista sarja', 'Haluatko varmasti poistaa sarjan?', [
       { text: 'Peruuta', style: 'cancel' },
@@ -54,6 +57,7 @@ export default function WorkoutDetail({ route, navigation }) {
     ]);
   };
 
+  // Vahvistaa ja poistaa harjoituksen sarjoineen.
   const handleDeleteExercise = (exerciseId) => {
     Alert.alert('Poista harjoitus', 'Haluatko varmasti poistaa harjoituksen?', [
       { text: 'Peruuta', style: 'cancel' },

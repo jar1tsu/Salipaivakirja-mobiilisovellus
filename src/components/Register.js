@@ -1,3 +1,4 @@
+// Rekisteröintinäkymä. Luo uuden käyttäjän valitulla roolilla (käyttäjä tai valmentaja).
 import React, { useState } from 'react';
 import { View, Text, TextInput, TouchableOpacity, StyleSheet, Alert } from 'react-native';
 import { register } from '../services/authService';
@@ -8,6 +9,7 @@ export default function Register({ navigation }) {
   const [email, setEmail] = useState('');
   const [role, setRole] = useState('ROLE_USER');
 
+  // Validoi kentät, lähettää rekisteröinnin backendille ja navigoi kirjautumiseen.
   const handleRegister = async () => {
     if (!username || !password || !email) {
       Alert.alert('Virhe', 'Täytä kaikki kentät');

@@ -1,3 +1,4 @@
+// Käyttäjän profiili, sisältää tiedot + uloskirjautuminen.
 import React, { useState, useEffect } from 'react';
 import { View, Text, TouchableOpacity, StyleSheet, Alert } from 'react-native';
 import { logout, getUser } from '../services/authService';
@@ -5,6 +6,7 @@ import { logout, getUser } from '../services/authService';
 export default function Profile({ navigation }) {
   const [user, setUser] = useState(null);
 
+  // Hakee käyttäjätiedot JWT-tokenista.
   useEffect(() => {
     const fetchUser = async () => {
       const userData = await getUser();
@@ -13,6 +15,7 @@ export default function Profile({ navigation }) {
     fetchUser();
   }, []);
 
+  // Kysyy varmistuksen ja kirjaa ulos (poistaa tokenin ja palaa Login-näkymään).
   const handleLogout = async () => {
     Alert.alert('Kirjaudu ulos', 'Haluatko varmasti kirjautua ulos?', [
       { text: 'Peruuta', style: 'cancel' },

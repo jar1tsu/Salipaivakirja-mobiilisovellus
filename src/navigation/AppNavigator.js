@@ -1,7 +1,9 @@
+// Sovelluksen navigointi: tab-palkki + stack-navigaattorit. Tabit näkyvät käyttäjän roolin mukaan.
 import React, { useEffect, useState } from 'react';
 import { NavigationContainer } from '@react-navigation/native';
 import { createStackNavigator } from '@react-navigation/stack';
 import { createBottomTabNavigator } from '@react-navigation/bottom-tabs';
+import { Ionicons } from '@expo/vector-icons';
 
 import Login from '../components/Login';
 import Register from '../components/Register';
@@ -22,6 +24,7 @@ import { getUser } from '../services/authService';
 const Stack = createStackNavigator();
 const Tab = createBottomTabNavigator();
 
+// Omat treenit + niiden alasivut (harjoitukset, sarjat, lisäys/muokkaus).
 const WorkoutStack = () => (
   <Stack.Navigator>
     <Stack.Screen name="WorkoutList" component={WorkoutList} options={{ title: 'Treenit' }} />
@@ -34,6 +37,7 @@ const WorkoutStack = () => (
   </Stack.Navigator>
 );
 
+// Valmentajan näkymä: käyttäjän ID:n haku ja sen treenit.
 const CoachStack = () => (
   <Stack.Navigator>
     <Stack.Screen name="CoachView" component={CoachView} options={{ title: 'Hae käyttäjän treenit' }} />
@@ -42,6 +46,7 @@ const CoachStack = () => (
   </Stack.Navigator>
 );
 
+// Historianäkymä tilastoineen.
 const HistoryStack = () => (
   <Stack.Navigator>
     <Stack.Screen name="History" component={History} options={{ title: 'Historia' }} />
@@ -49,6 +54,7 @@ const HistoryStack = () => (
   </Stack.Navigator>
 );
 
+// Admin: käyttäjälista ja kaikkien treenit.
 const AdminStack = () => (
   <Stack.Navigator>
     <Stack.Screen name="AdminView" component={AdminView} options={{ title: 'Käyttäjät' }} />
@@ -57,15 +63,34 @@ const AdminStack = () => (
   </Stack.Navigator>
 );
 
+// Bottom tab -palkki. Tabit näytetään käyttäjän roolin mukaan (USER/COACH/ADMIN).
 const AppTabs = () => {
   const [role, setRole] = useState(null);
 
+  // Haetaan rooli JWT-tokenista.
   useEffect(() => {
     getUser().then((u) => setRole(u?.role));
   }, []);
 
   return (
-    <Tab.Navigator>
+    <Tab.Navigator
+      screenOptions={({ route }) => ({
+        // Mäppää jokaiselle tabille oma Ionicons-ikoni reitin nimen perusteella.
+        tabBarIcon: ({ color, size }) => {
+          const icons = {
+            Treenit: 'barbell-outline',
+            Historia: 'stats-chart-outline',
+            Valmentaja: 'people-outline',
+            Admin: 'settings-outline',
+            Profiili: 'person-outline',
+          };
+          return <Ionicons name={icons[route.name]} size={size} color={color} />;
+        },
+        // Aktiivisen tabin väri sininen, muiden harmaa.
+        tabBarActiveTintColor: '#2563eb',
+        tabBarInactiveTintColor: '#888',
+      })}
+    >
       <Tab.Screen name="Treenit" component={WorkoutStack} />
       <Tab.Screen name="Historia" component={HistoryStack} />
       {role === 'ROLE_COACH' && (
@@ -79,6 +104,7 @@ const AppTabs = () => {
   );
 };
 
+// Juurinavigaattori: Login/Register ennen kirjautumista, sen jälkeen App-tabit.
 const AppNavigator = () => (
   <NavigationContainer>
     <Stack.Navigator initialRouteName="Login">

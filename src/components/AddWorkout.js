@@ -1,3 +1,4 @@
+// Uuden treenin lisäys. Päivämäärä, kesto ja muistiinpanot. Tallennuksen jälkeen voi lisätä treenin puhelimen kalenteriin.
 import React, { useState } from 'react';
 import { View, Text, TextInput, TouchableOpacity, StyleSheet, Alert, Platform } from 'react-native';
 import DateTimePicker from '@react-native-community/datetimepicker';
@@ -11,6 +12,7 @@ export default function AddWorkout({ navigation }) {
   const [durationMin, setDurationMin] = useState('');
   const [notes, setNotes] = useState('');
 
+  // Lisää treenin puhelimen kalenteriin. Pyytää luvan ensimmäisellä kerralla.
   const addToCalendar = async (workout) => {
     const { status } = await Calendar.requestCalendarPermissionsAsync();
     if (status !== 'granted') {
@@ -32,6 +34,7 @@ export default function AddWorkout({ navigation }) {
     Alert.alert('Kalenteri', 'Treeni lisätty kalenteriin');
   };
 
+  // Tallentaa treenin backendiin ja kysyy kalenteriin lisäämisestä.
   const handleSave = async () => {
     try {
       const workout = await createWorkout({

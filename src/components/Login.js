@@ -1,3 +1,4 @@
+// Kirjautumisnäkymä. Lähettää käyttäjätunnuksen ja salasanan backendille, tallentaa JWT-tokenin onnistuessa.
 import React, { useState } from 'react';
 import { View, Text, TextInput, TouchableOpacity, StyleSheet, Alert } from 'react-native';
 import { login } from '../services/authService';
@@ -6,6 +7,7 @@ export default function Login({ navigation }) {
   const [username, setUsername] = useState('');
   const [password, setPassword] = useState('');
 
+  // Kirjautuu sisään ja navigoi pääsovellukseen tai näyttää virheen jos epäonnistuu.
   const handleLogin = async () => {
     try {
       await login(username, password);

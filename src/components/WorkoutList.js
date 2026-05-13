@@ -1,3 +1,4 @@
+// Käyttäjän treenilista. Hakee treenit backendistä ja näyttää ne.
 import React, { useState, useEffect } from 'react';
 import { View, Text, FlatList, TouchableOpacity, StyleSheet, Alert } from 'react-native';
 import { getWorkouts, deleteWorkout } from '../services/workoutService';
@@ -5,6 +6,7 @@ import { getWorkouts, deleteWorkout } from '../services/workoutService';
 export default function WorkoutList({ navigation }) {
   const [workouts, setWorkouts] = useState([]);
 
+  // Hakee kirjautuneen käyttäjän treenit.
   const fetchWorkouts = async () => {
     try {
       const data = await getWorkouts();
@@ -14,11 +16,13 @@ export default function WorkoutList({ navigation }) {
     }
   };
 
+  // Päivittää listan aina kun näkymä tulee näkyviin (uuden treenin lisäyksen jälkeen).
   useEffect(() => {
     const unsubscribe = navigation.addListener('focus', fetchWorkouts);
     return unsubscribe;
   }, [navigation]);
 
+  // Vahvistaa ja poistaa treenin.
   const handleDelete = async (id) => {
     Alert.alert('Poista treeni', 'Haluatko varmasti poistaa treenin?', [
       { text: 'Peruuta', style: 'cancel' },

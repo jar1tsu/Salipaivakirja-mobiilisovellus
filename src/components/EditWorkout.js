@@ -1,3 +1,4 @@
+// Treenin muokkaussivu (päivämäärä, kesto, muistiinpanot).
 import React, { useState, useEffect } from 'react';
 import { View, Text, TextInput, TouchableOpacity, StyleSheet, Alert, Platform } from 'react-native';
 import DateTimePicker from '@react-native-community/datetimepicker';
@@ -11,6 +12,7 @@ export default function EditWorkout({ route, navigation }) {
   const [durationMin, setDurationMin] = useState('');
   const [notes, setNotes] = useState('');
 
+  // Hakee nykyisen treenin tiedot ja täyttää lomakkeen.
   useEffect(() => {
     const fetchWorkout = async () => {
       try {
@@ -25,6 +27,7 @@ export default function EditWorkout({ route, navigation }) {
     fetchWorkout();
   }, [workoutId]);
 
+  // Tallentaa muokkaukset backendiin.
   const handleSave = async () => {
     try {
       await updateWorkout(workoutId, {

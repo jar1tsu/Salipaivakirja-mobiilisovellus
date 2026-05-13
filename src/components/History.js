@@ -1,3 +1,4 @@
+// Historiasivu, näyttää treenien määrä, kokonaisaika, keskimäärä, viimeisin + treenilista päivämäärän mukaan.
 import React, { useState, useCallback } from 'react';
 import { View, Text, FlatList, TouchableOpacity, StyleSheet, Alert } from 'react-native';
 import { useFocusEffect } from '@react-navigation/native';
@@ -6,6 +7,7 @@ import { getWorkouts } from '../services/workoutService';
 export default function History({ navigation }) {
   const [workouts, setWorkouts] = useState([]);
 
+  // Hakee treenit ja järjestää ne päivämäärän mukaan uusin ensin.
   useFocusEffect(
     useCallback(() => {
       const fetch = async () => {
@@ -21,6 +23,7 @@ export default function History({ navigation }) {
     }, [])
   );
 
+  // Laskee tilastot treenilistasta.
   const totalCount = workouts.length;
   const totalDuration = workouts.reduce((sum, w) => sum + (w.durationMin || 0), 0);
   const avgDuration = totalCount > 0 ? Math.round(totalDuration / totalCount) : 0;

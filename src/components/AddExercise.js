@@ -1,3 +1,4 @@
+// Harjoituksen ja sen sarjojen lisäysnäkymä. Käyttäjä syöttää harjoituksen nimen ja yhden tai useamman sarjan.
 import React, { useState } from 'react';
 import { View, Text, TextInput, TouchableOpacity, StyleSheet, Alert, ScrollView } from 'react-native';
 import { addExercise } from '../services/workoutService';
@@ -8,16 +9,19 @@ export default function AddExercise({ route, navigation }) {
   const [name, setName] = useState('');
   const [sets, setSets] = useState([{ setNumber: 1, weight: '', reps: '' }]);
 
+  // Lisää tyhjän sarjan lomakkeelle.
   const addSet = () => {
     setSets([...sets, { setNumber: sets.length + 1, weight: '', reps: '' }]);
   };
 
+  // Päivittää yhden kentän (paino tai toistot) tietyssä sarjassa.
   const updateSet = (index, field, value) => {
     const updated = [...sets];
     updated[index][field] = value;
     setSets(updated);
   };
 
+  // Tallentaa harjoituksen ja sen jälkeen kaikki sarjat yksi kerrallaan.
   const handleSave = async () => {
     if (!name) {
       Alert.alert('Virhe', 'Harjoituksen nimi on pakollinen');
@@ -25,16 +29,14 @@ export default function AddExercise({ route, navigation }) {
     }
     try {
       const exercise = await addExercise(name, workoutId);
-      console.log('Harjoitus tallennettu:', JSON.stringify(exercise));
       for (const set of sets) {
-        const setResponse = await api.post('/api/exercisesets', {
+        await api.post('/api/exercisesets', {
           setNumber: set.setNumber,
           weight: parseFloat(set.weight) || 0,
           reps: parseInt(set.reps) || 0,
           completed: false,
           exercise: { id: exercise.id }
         });
-        console.log('Sarja tallennettu:', setResponse.data);
       }
       navigation.goBack();
     } catch (error) {

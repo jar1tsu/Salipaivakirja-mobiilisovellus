@@ -1,3 +1,4 @@
+// Näyttää valitun käyttäjän treenit valmentajalle/adminille.
 import React, { useState, useEffect } from 'react';
 import { View, Text, FlatList, TouchableOpacity, StyleSheet, Alert } from 'react-native';
 import { getWorkoutsByUser } from '../services/workoutService';
@@ -6,6 +7,7 @@ export default function CoachWorkouts({ route, navigation }) {
   const { userId } = route.params;
   const [workouts, setWorkouts] = useState([]);
 
+  // Asettaa sivun otsikon ja hakee käyttäjän treenit komponentin yhteydessä.
   useEffect(() => {
     navigation.setOptions({ title: `Käyttäjä ${userId} - treenit` });
     const fetch = async () => {

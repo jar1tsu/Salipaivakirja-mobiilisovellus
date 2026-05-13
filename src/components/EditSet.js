@@ -1,3 +1,4 @@
+// Yhden sarjan paino ja toistot -muokkaussivu.
 import React, { useState } from 'react';
 import { View, Text, TextInput, TouchableOpacity, StyleSheet, Alert } from 'react-native';
 import { updateSet } from '../services/workoutService';
@@ -7,6 +8,7 @@ export default function EditSet({ route, navigation }) {
   const [weight, setWeight] = useState(String(set.weight ?? ''));
   const [reps, setReps] = useState(String(set.reps ?? ''));
 
+  // Tallentaa muokatun sarjan backendiin.
   const handleSave = async () => {
     try {
       await updateSet(set.id, {
