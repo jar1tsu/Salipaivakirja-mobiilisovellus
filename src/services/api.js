@@ -1,4 +1,4 @@
-// Axios-instanssi lisätty backend-kommunikaatiota varten.
+// Axios lisätty backend-kommunikaatiota varten.
 // Liittää JWT-tokenin automaattisesti jokaiseen pyyntöön.
 import axios from 'axios';
 import AsyncStorage from '@react-native-async-storage/async-storage';

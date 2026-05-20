@@ -104,7 +104,7 @@ const AppTabs = () => {
   );
 };
 
-// Juurinavigaattori: Login/Register ennen kirjautumista, sen jälkeen App-tabit.
+// Login/Register ennen kirjautumista, sen jälkeen App-tabit.
 const AppNavigator = () => (
   <NavigationContainer>
     <Stack.Navigator initialRouteName="Login">
